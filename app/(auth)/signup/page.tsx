@@ -36,94 +36,101 @@ export default function SignUpPage() {
   );
 
   return (
-    <>
-      <div className="w-screen h-screen flex items-center justify-center bg-teal-950">
-        <form
-          action={formAction}
-          className="border-2 px-8 py-4 border-teal-500 rounded bg-black/90"
-        >
-          <FieldSet className="text-white">
-            <FieldLegend className="text-teal-500 text-center">
-              Create an account
+    <div className="min-h-screen w-full flex items-center justify-center bg-linear-to-br from-teal-950 via-black to-teal-900 px-4">
+      <form
+        action={formAction}
+        className="w-full max-w-md rounded-2xl border border-teal-800/40 bg-black/70 backdrop-blur-md shadow-2xl shadow-teal-900/30 px-8 py-8"
+      >
+        <FieldSet className="text-white">
+          <div className="space-y-2 text-center">
+            <FieldLegend className="text-2xl font-semibold text-teal-400">
+              Create your account
             </FieldLegend>
-            {/* <FieldDescription>Create an account.</FieldDescription> */}
-            <Field>
-              <FieldLabel htmlFor="name">Username</FieldLabel>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="David"
-                defaultValue={state.values?.name ?? ""}
-                aria-describedby="username-error"
+            <p className="text-sm text-gray-400">
+              Start tracking your finances in minutes
+            </p>
+          </div>
+
+          <Field>
+            <FieldLabel htmlFor="name">Username</FieldLabel>
+            <Input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="David"
+              defaultValue={state.values?.name ?? ""}
+              aria-describedby="username-error"
+              className="bg-black/60 border-teal-900 focus:border-teal-500 focus:ring-teal-500"
+            />
+            <ErrorMessage id="username-error" message={state.errors?.name} />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="email@example.com"
+              defaultValue={state.values?.email ?? ""}
+              className="bg-black/60 border-teal-900 focus:border-teal-500 focus:ring-teal-500"
+            />
+            <ErrorMessage message={state.errors?.email} />
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="password">Password</FieldLabel>
+            <InputGroup className="bg-black/60 border-teal-900 focus:border-teal-500 focus:ring-teal-500">
+              <InputGroupInput
+                id="password"
+                name="password"
+                type={togglePass ? "text" : "password"}
+                defaultValue={state.values?.password ?? ""}
               />
-              <ErrorMessage id="username-error" message={state.errors?.name} />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="email">Email</FieldLabel>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="email@example.com"
-                defaultValue={state.values?.email ?? ""}
-              />
-              <ErrorMessage message={state.errors?.email} />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="password">Password</FieldLabel>
-              <InputGroup>
-                <InputGroupInput
-                  id="password"
-                  name="password"
-                  type={togglePass ? "text" : "password"}
-                  defaultValue={state.values?.password ?? ""}
-                />
-                <InputGroupAddon align={"inline-end"}>
-                  <InputGroupButton
-                    type={"button"}
-                    onClick={() => setTogglePass((prev) => !prev)}
-                  >
-                    {togglePass ? <Eye /> : <EyeClosed />}
-                  </InputGroupButton>
-                </InputGroupAddon>
-              </InputGroup>
-              <ErrorMessage message={state?.errors?.password} />
-              <ErrorMessage
-                message={state.message}
-                className="mt-3 text-center"
-              />
-            </Field>
-            <Field orientation={"horizontal"}>
-              <Button
-                type={"submit"}
-                formNoValidate
-                className="w-full"
-                disabled={isPending}
-              >
-                {isPending ? "Signing up..." : "Sign Up"}
-              </Button>
-            </Field>
-            <div className="text-center mt-5 text-sm  text-gray-400">
-              Already have an account?{" "}
-              <Link
-                href="/signin"
-                className="text-teal-500 hover:text-teal-400 font-medium transition-colors"
-              >
-                Sign In
-              </Link>
-            </div>
-            <Field>
-              <Turnstile />
-            </Field>
-          </FieldSet>
-        </form>
-      </div>
-      <script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async
-        defer
-      ></script>
-    </>
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  type="button"
+                  variant={"link"}
+                  onClick={() => setTogglePass((prev) => !prev)}
+                  className="text-gray-400 hover:text-teal-400"
+                >
+                  {togglePass ? <Eye /> : <EyeClosed />}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+            <ErrorMessage message={state?.errors?.password} />
+            <ErrorMessage
+              message={state.message}
+              className="mt-2 text-center"
+            />
+          </Field>
+
+          <Field orientation="horizontal">
+            <Button
+              type="submit"
+              formNoValidate
+              disabled={isPending}
+              className="w-full bg-teal-600 hover:bg-teal-500 text-white font-medium shadow-lg shadow-teal-900/40 transition-all"
+            >
+              {isPending ? "Creating account..." : "Create account"}
+            </Button>
+          </Field>
+
+          <div className="text-center text-sm text-gray-400">
+            Already have an account?{" "}
+            <Link
+              href="/signin"
+              className="text-teal-400 hover:text-teal-300 font-medium transition-colors"
+            >
+              Sign in
+            </Link>
+          </div>
+
+          <Field>
+            <Turnstile />
+          </Field>
+        </FieldSet>
+      </form>
+    </div>
   );
 }

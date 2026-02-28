@@ -18,16 +18,19 @@ export default function Turnstile() {
     if (!ref.current || rendered.current) return;
 
     const renderWidget = () => {
-      if (rendered.current) return;
+      if (!ref.current || rendered.current) return;
+      if (!window.turnstile) return;
+
       rendered.current = true;
 
-      window.turnstile?.render(ref.current!, {
+      window.turnstile.render(ref.current, {
         sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
       });
     };
 
     const scriptId = "cf-turnstile-script";
 
+    // load script if missing
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
       script.id = scriptId;
@@ -37,9 +40,17 @@ export default function Turnstile() {
       script.defer = true;
       script.onload = renderWidget;
       document.body.appendChild(script);
-    } else {
-      renderWidget();
     }
+
+    // 🟢 WAIT until Turnstile becomes available
+    const interval = setInterval(() => {
+      if (window.turnstile) {
+        renderWidget();
+        clearInterval(interval);
+      }
+    }, 50);
+
+    return () => clearInterval(interval);
   }, []);
 
   return <div ref={ref} />;
