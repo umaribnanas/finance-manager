@@ -152,7 +152,7 @@ export async function signInAction(
     return { message: err.message || "Something went wrong during sign up" };
   }
 
-  redirect("/");
+  redirect("/dashboard");
 }
 
 // LOGOUT FROM ACCOUNT

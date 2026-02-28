@@ -48,6 +48,7 @@ export default function SignUpPage() {
             <FieldDescription className="text-gray-400 text-sm">
               Sign in to your Finman account to continue
             </FieldDescription>
+            {state?.message && <ErrorMessage message={state.message} />}
           </div>
 
           <Field>

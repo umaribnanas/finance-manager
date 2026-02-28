@@ -46,9 +46,9 @@ export default function SignUpPage() {
             <FieldLegend className="text-2xl font-semibold text-teal-400">
               Create your account
             </FieldLegend>
-            <p className="text-sm text-gray-400">
+            <FieldDescription className="text-sm text-gray-400">
               Start tracking your finances in minutes
-            </p>
+            </FieldDescription>
           </div>
 
           <Field>

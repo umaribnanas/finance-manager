@@ -3,6 +3,8 @@ import Link from "next/link";
 import { signOutAction } from "./actions/auth";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { BreadCrumbs, DashboardSidebar } from "@/components/custom/dashboard";
+import { redirect } from "next/navigation";
 
 export default async function Home() {
   const session = await auth.api.getSession({
@@ -12,21 +14,9 @@ export default async function Home() {
 
   if (!session?.user) {
     return <NotLoggedIn />;
+  } else {
+    redirect("/dashboard");
   }
-
-  return (
-    <div className="w-screen h-screen flex flex-col items-center justify-center">
-      <div className="px-8 py-4 bg-black/90 border-2 border-teal-500">
-        <h1 className="text-4xl font-bold text-white">Main Page</h1>
-        <div className="text-white">
-          <p>User: {session?.user.id}</p>
-          <form action={signOutAction}>
-            <Button type={"submit"}>Log out</Button>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 const NotLoggedIn = () => {
