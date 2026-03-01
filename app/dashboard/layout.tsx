@@ -1,4 +1,4 @@
-import { DashboardSidebar } from "@/components/custom/dashboard";
+import { DashboardSidebar, MobileSidebar } from "@/components/custom/dashboard";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -20,6 +20,7 @@ export default async function DashboardLayout({
   return (
     <div className="flex w-screen h-screen">
       <DashboardSidebar />
+      <MobileSidebar />
       {children}
     </div>
   );
