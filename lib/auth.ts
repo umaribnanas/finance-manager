@@ -1,12 +1,10 @@
 import { betterAuth } from "better-auth";
-import { Pool } from "pg";
 import { nextCookies } from "better-auth/next-js";
 import { sendEmail } from "./email-service";
+import { db } from "./db";
 
 export const auth = betterAuth({
-  database: new Pool({
-    connectionString: process.env.DB_CONN_URL,
-  }),
+  database: db,
 
   // AUTHENTICATION METHODS
   emailAndPassword: {
